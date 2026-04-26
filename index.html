@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Constellation Draw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Shooting Star Container -->
+  <div id="shootingStarContainer"></div>
+
+  <!-- Background Canvas -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Top UI -->
+  <header class="top-ui">
+    <div class="mode-badge glass">DRAW MODE ✦</div>
+    <div class="controls">
+      <button id="undoBtn" class="glass icon-btn" aria-label="Undo">⟲</button>
+      <button id="clearBtn" class="glass icon-btn" aria-label="Clear">✕</button>
+      <button id="muteBtn" class="glass icon-btn" aria-label="Mute Audio">🌙</button>
+    </div>
+  </header>
+
+  <!-- Instruction Overlay -->
+  <div id="instructionToast" class="toast glass fade-in">
+    Tap stars to connect them. Draw your constellation.
+  </div>
+
+  <!-- Bottom Action Bar (Appears after 3 stars) -->
+  <div id="actionBar" class="action-bar hidden">
+    <button id="discoverBtn" class="btn-primary">NAME & DISCOVER</button>
+  </div>
+
+  <!-- Name & Reveal Modal -->
+  <div id="revealModal" class="modal-overlay hidden">
+    <div class="modal-content glass">
+      
+      <!-- Step 1: Naming -->
+      <div id="stepName" class="modal-step active">
+        <h2 class="modal-title">A New Constellation</h2>
+        <input type="text" id="constellationName" class="cinzel-input" placeholder="Give it a name..." autocomplete="off">
+        <button id="submitNameBtn" class="btn-primary">REVEAL ITS MYTH</button>
+        <button class="close-modal icon-btn">✕</button>
+      </div>
+
+      <!-- Step 2: Loading -->
+      <div id="stepLoading" class="modal-step">
+        <div class="loading-spinner">✦</div>
+        <p class="loading-text">Consulting the ancients...</p>
+      </div>
+
+      <!-- Step 3: Result Parchment -->
+      <div id="stepResult" class="modal-step parchment">
+        <div class="culture-badge" id="resCulture">⟨ GREEK MYTHOLOGY ⟩</div>
+        <h2 class="result-title cinzel" id="resName">The Bear</h2>
+        <p class="story-text garamond" id="resStory">Story goes here...</p>
+        <div class="symbolism-bar">
+          <span class="symbol-label">Symbolizes:</span>
+          <span id="resSymbolism" class="garamond italic">Strength</span>
+        </div>
+        <div class="season-bar">
+          <span class="season-label">Best viewing:</span>
+          <span id="resSeason" class="cinzel">WINTER</span>
+        </div>
+        
+        <div class="modal-actions">
+          <button id="saveBtn" class="btn-dark">Save to Museum</button>
+          <button id="closeResultBtn" class="btn-outline">Close</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Museum Overlay -->
+  <button id="museumToggle" class="museum-toggle glass">🏛️ Museum</button>
+  <div id="museumPanel" class="museum-panel hidden">
+    <h3 class="cinzel">Your Discoveries</h3>
+    <div id="museumGrid" class="museum-grid">
+      <!-- Populated via JS -->
+    </div>
+    <button id="closeMuseum" class="glass icon-btn abs-top-right">✕</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
